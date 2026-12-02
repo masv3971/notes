@@ -1,5 +1,10 @@
--- Only handout.html is published, so point cross-course links at it.
+-- Only HTML is published, so point relative links to Markdown files at the .html output.
 function Link(link)
-  link.target = link.target:gsub("handout%.md([#?]?)", "handout.html%1")
+  if link.target:find(":", 1, true) then
+    return link
+  end
+  local target = link.target:gsub("%.md$", ".html")
+  target = target:gsub("%.md([#?])", ".html%1")
+  link.target = target
   return link
 end

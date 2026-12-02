@@ -12,28 +12,10 @@ NAME                    := notes
 .PHONY: vscode gh-install gh-auth site clean
 
 SITE_DIR                := _site
-COURSES                 := $(patsubst %/,%,$(dir $(wildcard */handout.md)))
 
-site: ## Build slides and handouts into _site/ (requires pandoc)
+site: ## Build slides and Markdown pages with a menu into _site/ (requires pandoc)
 	$(info Building site in $(SITE_DIR))
-	rm -rf $(SITE_DIR)
-	mkdir -p $(SITE_DIR)
-	touch $(SITE_DIR)/.nojekyll
-	@set -e; for course in $(COURSES); do \
-		mkdir -p $(SITE_DIR)/$$course; \
-		cp $$course/slides.html $(SITE_DIR)/$$course/; \
-		cp $$course/*.svg $$course/*.png $$course/*.jpg $(SITE_DIR)/$$course/ 2>/dev/null || true; \
-		pandoc $$course/handout.md --standalone --toc --embed-resources \
-			--lua-filter=site/links.lua --include-after-body=site/mermaid.html \
-			--metadata title="$$course handout" -o $(SITE_DIR)/$$course/handout.html; \
-	done
-	@{ \
-		echo '<!doctype html><meta charset="utf-8"><title>Notes</title><h1>Notes</h1><ul>'; \
-		for course in $(COURSES); do \
-			echo "<li>$$course: <a href=\"$$course/slides.html\">slides</a> | <a href=\"$$course/handout.html\">handout</a></li>"; \
-		done; \
-		echo '</ul>'; \
-	} > $(SITE_DIR)/index.html
+	bash site/build.sh
 
 clean: ## Remove build output
 	rm -rf $(SITE_DIR)
