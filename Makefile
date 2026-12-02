@@ -19,11 +19,12 @@ site: ## Build slides and handouts into _site/ (requires pandoc)
 	rm -rf $(SITE_DIR)
 	mkdir -p $(SITE_DIR)
 	touch $(SITE_DIR)/.nojekyll
-	@for course in $(COURSES); do \
+	@set -e; for course in $(COURSES); do \
 		mkdir -p $(SITE_DIR)/$$course; \
 		cp $$course/slides.html $(SITE_DIR)/$$course/; \
 		cp $$course/*.svg $$course/*.png $$course/*.jpg $(SITE_DIR)/$$course/ 2>/dev/null || true; \
 		pandoc $$course/handout.md --standalone --toc --embed-resources \
+			--lua-filter=site/links.lua --include-after-body=site/mermaid.html \
 			--metadata title="$$course handout" -o $(SITE_DIR)/$$course/handout.html; \
 	done
 	@{ \
