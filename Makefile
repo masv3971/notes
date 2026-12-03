@@ -9,7 +9,16 @@ NAME                    := notes
 # Phony Targets Declaration
 # ==============================================================================
 
-.PHONY: vscode gh-install gh-auth
+.PHONY: vscode gh-install gh-auth site clean
+
+SITE_DIR                := _site
+
+site: ## Build slides and Markdown pages with a menu into _site/ (requires pandoc)
+	$(info Building site in $(SITE_DIR))
+	bash site/build.sh
+
+clean: ## Remove build output
+	rm -rf $(SITE_DIR)
 
 vscode: gh-install ## Set up VS Code development environment
 	$(info Installing sync-skills)
