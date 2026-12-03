@@ -58,7 +58,8 @@ menu() {
 	printf '</details>\n'
 } >"$tmp/menu.html"
 
-back='<style>@media print{.site-back{display:none}}</style><a class="site-back" href="../index.html" style="position:fixed;top:6px;left:8px;font:12px sans-serif;opacity:.4;z-index:10">Menu</a>'
+# The decks' keydown handlers preventDefault() on Enter, so the link stops keydown from reaching them.
+back='<style>@media print{.site-back{display:none}}body.black .site-back{display:none}</style><a class="site-back" href="../index.html" onkeydown="event.stopPropagation()" style="position:fixed;top:6px;left:8px;font:12px sans-serif;opacity:.4;z-index:10">Menu</a>'
 
 for dir in "${courses[@]}"; do
 	mkdir -p "$out/$dir"
